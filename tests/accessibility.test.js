@@ -3,7 +3,7 @@
  *
  * Task 15.3 — Accessibility audit using axe-core + JSDOM.
  *
- * Loads each of the 9 HTML pages from the filesystem, sets the document
+ * Loads each of the 8 HTML pages from the filesystem, sets the document
  * innerHTML, runs axe.run() and asserts no violations with impact
  * "critical" or "serious" are present in the static markup.
  *
@@ -44,7 +44,7 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 
 /**
- * The 9 pages of the PHATRADE website.
+ * The 8 pages of the PHATRADE website.
  */
 const PAGES = [
   'index.html',
@@ -54,7 +54,6 @@ const PAGES = [
   'facilities.html',
   'quality.html',
   'sustainability.html',
-  'resources.html',
   'contact.html',
 ];
 
@@ -66,6 +65,7 @@ const PAGES = [
  * on — it does not affect the real browser audit.
  */
 const JSDOM_FALSE_POSITIVE_RULES = [
+  'color-contrast', // needs a real canvas and layout, which JSDOM lacks
   'region', // navbar <header>/<nav> and page <footer> are JS-injected; absent in JSDOM
 ];
 

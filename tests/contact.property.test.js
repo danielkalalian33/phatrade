@@ -11,7 +11,9 @@
 
 import { describe, it } from 'vitest';
 import * as fc from 'fast-check';
-import { validateForm } from '../assets/js/contact.js';
+import { load } from './load.js';
+
+const { validateForm } = load('assets/js/contact.js', ['validateForm']);
 
 // ---------------------------------------------------------------------------
 // Helpers — build a real HTMLFormElement in JSDOM

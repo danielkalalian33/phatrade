@@ -1,7 +1,7 @@
 /**
  * tests/integration.test.js
  *
- * Integration tests (Task 15.2) — structural validation of all 9 HTML pages.
+ * Integration tests (Task 15.2) — structural validation of all 8 HTML pages.
  *
  * Assertions per page:
  *  - <main> present (landmark; navbar/footer are JS-injected so #navbar-root
@@ -54,7 +54,7 @@ function hrefToPath(href) {
 }
 
 // ---------------------------------------------------------------------------
-// The 9 pages to test
+// The 8 pages to test
 // ---------------------------------------------------------------------------
 
 const PAGES = [
@@ -65,7 +65,6 @@ const PAGES = [
   'facilities.html',
   'quality.html',
   'sustainability.html',
-  'resources.html',
   'contact.html',
 ];
 
@@ -73,7 +72,7 @@ const PAGES = [
 // Tests
 // ---------------------------------------------------------------------------
 
-describe('Integration — structural validation of all 9 HTML pages', () => {
+describe('Integration — structural validation of all 8 HTML pages', () => {
 
   for (const page of PAGES) {
     describe(page, () => {
@@ -109,16 +108,16 @@ describe('Integration — structural validation of all 9 HTML pages', () => {
         expect(footerRoot, '#footer-root not found — footer injection mount point missing').not.toBeNull();
       });
 
-      it('includes nav.js <script type="module"> tag (navigation module)', () => {
-        const scripts = Array.from(doc.querySelectorAll('script[type="module"]'));
+      it('includes nav.js <script> tag (navigation)', () => {
+        const scripts = Array.from(doc.querySelectorAll('script[src]'));
         const hasNavJs = scripts.some(s => s.getAttribute('src')?.includes('nav.js'));
-        expect(hasNavJs, 'nav.js module script tag not found').toBe(true);
+        expect(hasNavJs, 'nav.js script tag not found').toBe(true);
       });
 
-      it('includes components.js <script type="module"> tag (shared component module)', () => {
-        const scripts = Array.from(doc.querySelectorAll('script[type="module"]'));
+      it('includes components.js <script> tag (shared components)', () => {
+        const scripts = Array.from(doc.querySelectorAll('script[src]'));
         const hasComponentsJs = scripts.some(s => s.getAttribute('src')?.includes('components.js'));
-        expect(hasComponentsJs, 'components.js module script tag not found').toBe(true);
+        expect(hasComponentsJs, 'components.js script tag not found').toBe(true);
       });
 
       // ------------------------------------------------------------------

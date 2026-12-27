@@ -3,6 +3,24 @@
  * Reads ?id= from URL, finds the product, populates the page.
  */
 
+/* Edited product fields come from the database, so escape them before innerHTML */
+function esc(value) {
+  return String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+/* Show the cached version first; reload once if this product changed in the database */
+function syncProduct() {
+  boot();
+  if (!window.PHATRADE_FB) return;
+  const id = new URLSearchParams(window.location.search).get('id');
+  const saved = () => {
+    try { return JSON.stringify(JSON.parse(localStorage.getItem('phatrade_prod_overrides') || '{}')[id] ?? null); }
+    catch (e) { return 'null'; }
+  };
+  const before = saved();
+  window.PHATRADE_FB.readProducts(() => { if (saved() !== before) window.location.reload(); });
+}
+
 function boot() {
   // Ensure page starts at top when navigating between products
   window.scrollTo(0, 0);
@@ -10,7 +28,7 @@ function boot() {
   const params = new URLSearchParams(window.location.search);
   const productId = params.get('id');
   const allProducts = (typeof window !== 'undefined' && window.products) ? window.products : [];
-  const product = allProducts.find(p => p.id === productId);
+  let product = allProducts.find(p => p.id === productId);
 
   if (!product) {
     document.getElementById('product-name-heading').textContent = 'Product Not Found';
@@ -98,7 +116,7 @@ function boot() {
     ].filter(([, v]) => v);
 
     specsEl.innerHTML = specs.map(([label, value]) =>
-      '<div class="pd-specs__row"><dt>' + label + '</dt><dd>' + value + '</dd></div>'
+      '<div class="pd-specs__row"><dt>' + label + '</dt><dd>' + esc(value) + '</dd></div>'
     ).join('');
   }
 
@@ -117,11 +135,11 @@ function boot() {
   if (compTable && product.composition && product.composition.length) {
     compTable.innerHTML = product.composition.map(c => `
       <div class="pd-comp__row">
-        <span class="pd-comp__compound">${c.compound}</span>
+        <span class="pd-comp__compound">${esc(c.compound)}</span>
         <span class="pd-comp__bar-wrap" aria-hidden="true">
           <span class="pd-comp__bar" style="width:${parseInt(c.range)}%"></span>
         </span>
-        <span class="pd-comp__range">${c.range}</span>
+        <span class="pd-comp__range">${esc(c.range)}</span>
       </div>
     `).join('');
   } else if (compTable) {
@@ -136,14 +154,14 @@ function boot() {
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         <div>
           <h3>Shelf Life</h3>
-          <p>${product.shelfLife}</p>
+          <p>${esc(product.shelfLife)}</p>
         </div>
       </div>
       <div class="pd-storage__card">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         <div>
           <h3>Storage Conditions</h3>
-          <p>${product.storage}</p>
+          <p>${esc(product.storage)}</p>
         </div>
       </div>
     `;
@@ -157,7 +175,7 @@ function boot() {
     packList.innerHTML = product.packSizes.map(size => `
       <div class="pd-packsize">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-        <span>${size}</span>
+        <span>${esc(size)}</span>
       </div>
     `).join('');
   } else if (packList) {
@@ -180,7 +198,7 @@ function boot() {
     appsGrid.innerHTML = product.applications.map(app => `
       <div class="pd-application-card">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[app] || '<circle cx="12" cy="12" r="10"/>'}</svg>
-        <span>${app}</span>
+        <span>${esc(app)}</span>
       </div>
     `).join('');
   }
@@ -269,7 +287,7 @@ function boot() {
 }
 
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', boot);
+  document.addEventListener('DOMContentLoaded', syncProduct);
 } else {
-  boot();
+  syncProduct();
 }

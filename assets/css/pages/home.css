@@ -14,14 +14,13 @@
   background-color: var(--color-primary-dark);
   background-image:
     linear-gradient(105deg, rgba(30,51,38,0.97) 0%, rgba(30,51,38,0.88) 55%, rgba(45,74,53,0.70) 100%),
-    radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
-    url('../images/hero-bg.webp');
+    radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 60%);
   background-size: cover, cover, cover;
   background-position: center, center, center;
   overflow: hidden;
 }
 
-/* Subtle texture overlay when hero-bg.webp is absent */
+/* Subtle texture overlay */
 .hero::after {
   content: '';
   position: absolute;

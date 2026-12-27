@@ -363,6 +363,18 @@ code {
   color: white;
 }
 
+/* Reset buttons sit on white cards, where the ghost colours cannot be seen */
+#reset-btn,
+#pe-reset-btn {
+  color: #2d4a35;
+  border-color: #2d4a35;
+}
+#reset-btn:hover,
+#pe-reset-btn:hover {
+  background: #2d4a35;
+  color: white;
+}
+
 .admin-btn--danger {
   background: var(--admin-error);
   color: white;

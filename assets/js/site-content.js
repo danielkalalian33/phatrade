@@ -51,39 +51,136 @@
     }
   });
 
-  function applyAllContent(d) {
-
-    // ── ALL PAGES: Footer social links via MutationObserver ──
-    var footerRoot = document.getElementById('footer-root');
-    if (footerRoot) {
-      var obs = new MutationObserver(function() {
-        if (d['contact-email']) {
-          var el = document.querySelector('.footer__contact-row a[href^="mailto"]');
-          if (el) { el.textContent = d['contact-email']; el.href = 'mailto:' + d['contact-email']; }
-        }
-        if (d['social-linkedin'] && d['social-linkedin'] !== '#') {
-          var li = document.querySelector('.footer__social-link[aria-label*="LinkedIn"]');
-          if (li) { li.href = d['social-linkedin']; li.target = '_blank'; }
-        }
-        if (d['social-facebook'] && d['social-facebook'] !== '#') {
-          var fb = document.querySelector('.footer__social-link[aria-label*="Facebook"]');
-          if (fb) { fb.href = d['social-facebook']; fb.target = '_blank'; }
-        }
-        // Reveal the social icon row only when at least one real URL is saved
-        var hasRealSocial = (d['social-linkedin'] && d['social-linkedin'] !== '#') ||
-                            (d['social-facebook'] && d['social-facebook'] !== '#');
-        var socialDiv = document.querySelector('.footer__social');
-        if (socialDiv && hasRealSocial) { socialDiv.removeAttribute('hidden'); }
-      });
-      obs.observe(footerRoot, { childList: true, subtree: true });
+  function applyExtra(d) {
+    function v(key) {
+      var x = d[key];
+      var unused = d['content-version'] ? [(window.PHATRADE_SITE_TEXT || {})[key]] : (window.PHATRADE_IGNORE || {})[key] || [];
+      return x && unused.indexOf(x) === -1 ? String(x).replace(/&amp;/g, '&') : '';
     }
+    function all(sel) { return document.querySelectorAll(sel); }
+    function put(root, sel, key) {
+      var el = root && root.querySelector(sel);
+      if (el && v(key)) el.textContent = v(key);
+    }
+    function each(sel, n, fn) {
+      var els = all(sel);
+      for (var i = 0; i < els.length && i < n; i++) fn(els[i], i + 1);
+    }
+
+    // Values, story years, timeline (About)
+    each('.story-value', 4, function(el, n) {
+      put(el, '.story-value__title', 'val' + n + '-title');
+      put(el, '.story-value__text', 'val' + n + '-text');
+    });
+    each('.story-chapter', 3, function(el, n) { put(el, '.story-chapter__marker', 'story' + n + '-year'); });
+    var list = document.querySelector('.timeline__list');
+    if (list && list.children.length === 5 && v('tl6-year') && v('tl6-desc')) {
+      list.appendChild(list.lastElementChild.cloneNode(true));
+      list.lastElementChild.removeAttribute('aria-label');
+    }
+    each('.timeline__item', 6, function(el, n) {
+      // The timeline was already editable: dated years and descriptions apply as saved
+      var year = el.querySelector('.timeline__year');
+      var saved = d['tl' + n + '-year'];
+      if (year && year.tagName === 'TIME' && saved) year.textContent = saved;
+      else put(el, '.timeline__year', 'tl' + n + '-year');
+      var desc = el.querySelector('.timeline__description');
+      if (desc && d['tl' + n + '-desc']) desc.textContent = d['tl' + n + '-desc'];
+    });
+
+    // Contact page heading and first two questions
+    put(document, '.contact-page-header__title', 'contact-page-heading');
+    put(document, '.contact-page-header__intro', 'contact-page-subtitle');
+    each('.faq-item', 2, function(el, n) {
+      var q = el.querySelector('.faq-question');
+      if (q && v('faq' + n + '-q')) q.childNodes[0].textContent = v('faq' + n + '-q');
+      put(el, '.faq-answer p', 'faq' + n + '-a');
+    });
+
+    // Sustainability pillars and farm
+    each('.sus-pillar', 4, function(el, n) { put(el, 'span', 'sus-p' + n + '-title'); });
+    put(document, '.sus-farming__crops-eyebrow', 'farm-heading');
+    put(document, '.sus-farming__crops-intro', 'farm-subtitle');
+
+    // Traceability stages (Quality)
+    each('.traceability-stage', 4, function(el, n) {
+      put(el, '.traceability-stage__title', 'trace' + n + '-title');
+      put(el, '.traceability-stage__desc', 'trace' + n + '-desc');
+    });
+
+    // Obour key facts, matched by row label
+    var rows = all('#obour-city .facility-highlight__row');
+    ['1', '3'].forEach(function(n, i) {
+      put(rows[i], 'dt', 'obour-kf' + n + '-label');
+      put(rows[i], 'dd', 'obour-kf' + n + '-value');
+    });
+
+    // 404 page (served under any unknown URL)
+    var nf = document.querySelector('.not-found');
+    if (nf) {
+      put(nf, '.not-found__heading', 'p404-heading');
+      put(nf, '.not-found__text', 'p404-body');
+      var btns = nf.querySelectorAll('.not-found__actions a');
+      if (btns[0] && v('p404-btn1')) btns[0].textContent = v('p404-btn1');
+      if (btns[1] && v('p404-btn2')) btns[1].textContent = v('p404-btn2');
+    }
+
+    // SEO for pages whose admin key is not the file name
+    var seo = { 'index.html': 'home', 'sustainability.html': 'sus', 'applications.html': 'apps' }[page];
+    if (seo) {
+      if (v('seo-' + seo + '-title')) document.title = v('seo-' + seo + '-title');
+      var meta = document.querySelector('meta[name="description"]');
+      if (meta && v('seo-' + seo + '-desc')) meta.setAttribute('content', v('seo-' + seo + '-desc'));
+    }
+
+    // Images
+    var hero = document.querySelector('.hero');
+    if (hero && d['img-hero-bg'] && !d['hero-bg-image']) {
+      hero.style.backgroundImage = 'linear-gradient(105deg, rgba(30,51,38,0.92) 0%, rgba(30,51,38,0.75) 55%, rgba(45,74,53,0.55) 100%), url("' + d['img-hero-bg'] + '")';
+      hero.style.backgroundSize = 'cover';
+      hero.style.backgroundPosition = 'center';
+    }
+    var eco = document.querySelector('img[src*="ecovadis"], img[data-ecovadis]');
+    if (eco && d['img-cert-ecovadis']) {
+      eco.setAttribute('data-ecovadis', '');
+      eco.src = d['img-cert-ecovadis'];
+    }
+
+    // Contact details, footer and navigation
+    each('.contact-office p', 2, function(el, n) { if (v('contact-address' + n)) el.textContent = v('contact-address' + n); });
+    function chrome() {
+      each('.footer__address-block', 2, function(el, n) { put(el, 'p:not(.footer__address-label)', 'contact-address' + n); });
+      var li = document.querySelector('.footer__social-link[aria-label*="LinkedIn"]');
+      if (li && /^https?:\/\//.test(v('social-linkedin'))) li.href = v('social-linkedin');
+      var mail = document.querySelector('.footer__contact-row a[href^="mailto"]');
+      if (mail && d['contact-email']) { mail.textContent = d['contact-email']; mail.href = 'mailto:' + d['contact-email']; }
+      put(document, '.footer__tagline', 'footer-tagline');
+      put(document, '.footer__slogan', 'footer-slogan');
+      put(document, '.footer__copyright, .footer__bottom p', 'footer-copyright');
+      each('.footer__cert-badge', 4, function(el, n) { if (v('footer-cert' + n)) el.textContent = v('footer-cert' + n); });
+      all('.navbar__links a, .navbar__mobile-menu__links a').forEach(function(a) {
+        var key = 'nav-' + (a.getAttribute('href') || '').replace('.html', '').replace('index', 'home');
+        if (v(key)) a.textContent = v(key);
+      });
+    }
+    chrome();
+    var footer = document.getElementById('footer-root');
+    if (footer) new MutationObserver(function(m, obs) {
+      if (footer.querySelector('footer')) { obs.disconnect(); chrome(); }
+    }).observe(footer, { childList: true });
+  }
+
+  function applyAllContent(d) {
+    applyExtra(d);
 
     // ── INDEX / HOME ──
     if (page === 'index.html' || page === '' || path === '/') {
       setText('.hero__eyebrow', d['hero-eyebrow']);
       var titleEl = document.querySelector('.hero__title');
       if (titleEl && (d['hero-title-line1'] || d['hero-title-line2'])) {
-        titleEl.innerHTML = (d['hero-title-line1'] || "Egypt's Finest") + '<br><em class="hero__title-accent">' + (d['hero-title-line2'] || 'Aromatic Ingredients') + '</em>';
+        titleEl.innerHTML = '<span></span><br><em class="hero__title-accent"></em>';
+        titleEl.firstChild.replaceWith(d['hero-title-line1'] || "Egypt's Finest");
+        titleEl.lastChild.textContent = d['hero-title-line2'] || 'Aromatic Ingredients';
       }
       setText('.hero__tagline', d['hero-tagline']);
       setText('.hero__slogan-line1', d['hero-slogan-line1']);
@@ -182,26 +279,6 @@
         if (cd.t)    { var tl = ch.querySelector('p');   if (tl) tl.textContent = cd.t; }
       }
 
-      // Values
-      var values = document.querySelectorAll('.value-item, .about-value');
-      var vData = [
-        { t: d['val1-title'], d: d['val1-text'] },
-        { t: d['val2-title'], d: d['val2-text'] },
-        { t: d['val3-title'], d: d['val3-text'] },
-        { t: d['val4-title'], d: d['val4-text'] }
-      ];
-      for (var vi = 0; vi < values.length && vi < 4; vi++) {
-        var vEl = values[vi]; var vd = vData[vi];
-        if (vd.t) { var vh = vEl.querySelector('h3, h4, strong'); if (vh) vh.textContent = vd.t; }
-        if (vd.d) { var vp = vEl.querySelector('p'); if (vp) vp.textContent = vd.d; }
-      }
-
-      // About page images
-      if (d['img-about1'] || d['img-about2'] || d['img-about3'] || d['img-about4']) {
-        var imgs = document.querySelectorAll('.about-photos img, .story-photos img, .about-mosaic img');
-        var imgUrls = [d['img-about1'], d['img-about2'], d['img-about3'], d['img-about4']];
-        for (var ai = 0; ai < imgs.length && ai < 4; ai++) { if (imgUrls[ai]) imgs[ai].src = imgUrls[ai]; }
-      }
     }
 
     // ── PRODUCTS PAGE ──
@@ -252,14 +329,6 @@
         var gcp = gcCaps[gci].querySelector('.gc-capability__desc, p');   if(gcp && d['gccap'+gcn+'-desc'])  gcp.textContent  = d['gccap'+gcn+'-desc'];
       }
 
-      // Traceability pipeline
-      var stages = document.querySelectorAll('.trace-stage, .pipeline-stage, .traceability-step');
-      for (var ti = 0; ti < stages.length && ti < 4; ti++) {
-        var tn = ti + 1;
-        var tt = d['trace'+tn+'-title']; var td = d['trace'+tn+'-desc'];
-        if (tt) { var th = stages[ti].querySelector('h3, h4, strong'); if (th) th.textContent = tt; }
-        if (td) { var tp = stages[ti].querySelector('p'); if (tp) tp.textContent = td; }
-      }
     }
 
     // ── SUSTAINABILITY PAGE ──
@@ -268,18 +337,6 @@
       setText('.sus-hero__subtitle', d['sus-subtitle']);
       setText('.sus-sourcing__lead', d['sus-sourcing-lead']);
       setText('.sus-process__subtitle', d['sus-process-subtitle']);
-      // Our Farm section
-      setText('#farm-heading', d['farm-heading']);
-      setText('#farm .section-heading__subtitle', d['farm-subtitle']);
-
-      // Pillars
-      var pillars = document.querySelectorAll('.sus-pillar, .pillar-item, .sus-hero__pillars li, .sus-pillars .pillar');
-      for (var pi = 0; pi < pillars.length && pi < 4; pi++) {
-        var pn = pi + 1;
-        var pt = d['sus-p'+pn+'-title']; var ptx = d['sus-p'+pn+'-text'];
-        if (pt)  { var ph = pillars[pi].querySelector('h3, h4, strong'); if (ph) ph.textContent = pt; }
-        if (ptx) { var pp = pillars[pi].querySelector('p'); if (pp) pp.textContent = ptx; }
-      }
     }
 
     // ── FACILITIES PAGE ──
@@ -313,18 +370,6 @@
         if (cdesc) { var cdp = crops[ki].querySelector('.farm-crop__desc, p'); if (cdp) cdp.textContent = cdesc; }
       }
 
-      // Obour Key Facts aside
-      var kfRows = document.querySelectorAll('#obour-city .facility-highlight__row');
-      var kfData = [
-        { l: 'obour-kf1-label', v: 'obour-kf1-value' },
-        { l: 'obour-kf2-label', v: 'obour-kf2-value' },
-        { l: 'obour-kf3-label', v: 'obour-kf3-value' }
-      ];
-      kfRows.forEach(function(row, idx) {
-        if (idx >= kfData.length) return;
-        var dt = row.querySelector('dt'); if (dt && d[kfData[idx].l]) dt.textContent = d[kfData[idx].l];
-        var dd = row.querySelector('dd'); if (dd && d[kfData[idx].v]) dd.textContent = d[kfData[idx].v];
-      });
     }
 
     // ── APPLICATIONS PAGE ──
@@ -353,15 +398,14 @@
 
     // ── CONTACT PAGE ──
     if (page === 'contact.html') {
-      setText('.page-header h1', d['contact-page-heading']);
-      setText('.page-header .section-heading__subtitle', d['contact-page-subtitle']);
       var phones = document.querySelectorAll('.contact-phones a[href^="tel"]');
       if (phones[0] && d['contact-phone1']) { phones[0].textContent = d['contact-phone1']; phones[0].href = 'tel:' + d['contact-phone1'].replace(/\s/g,''); }
       if (phones[1] && d['contact-phone2']) { phones[1].textContent = d['contact-phone2']; phones[1].href = 'tel:' + d['contact-phone2'].replace(/\s/g,''); }
       var emailLink = document.querySelector('.contact-email a');
       if (emailLink && d['contact-email']) { emailLink.textContent = d['contact-email']; emailLink.href = 'mailto:' + d['contact-email']; }
       var wa = document.querySelector('.contact-whatsapp');
-      if (wa && d['contact-whatsapp']) wa.href = 'https://wa.me/' + d['contact-whatsapp'];
+      // 20224810158 was saved by mistake; the factory number starts 2024481
+      if (wa && d['contact-whatsapp'] && d['contact-whatsapp'] !== '20224810158') wa.href = 'https://wa.me/' + d['contact-whatsapp'];
 
       // FAQ — all 7
       if (d['faq-heading']) setText('#faq-heading', d['faq-heading']);
@@ -391,18 +435,6 @@
         var fp = fs.querySelector('.section-heading__subtitle, p.form-subtitle'); if (fp && d[formData[idx].s]) fp.textContent = d[formData[idx].s];
       });
 
-      // Obour Key Facts
-      var kfRows = document.querySelectorAll('.facility-highlight__row');
-      var kfData = [
-        { l: 'obour-kf1-label', v: 'obour-kf1-value' },
-        { l: 'obour-kf2-label', v: 'obour-kf2-value' },
-        { l: 'obour-kf3-label', v: 'obour-kf3-value' }
-      ];
-      kfRows.forEach(function(row, idx) {
-        if (idx >= kfData.length) return;
-        var dt = row.querySelector('dt'); if (dt && d[kfData[idx].l]) dt.textContent = d[kfData[idx].l];
-        var dd = row.querySelector('dd'); if (dd && d[kfData[idx].v]) dd.textContent = d[kfData[idx].v];
-      });
     }
 
     // ── ALL PAGES: SEO ──
@@ -411,16 +443,6 @@
     var metaDesc = document.querySelector('meta[name="description"]');
     var seoDescKey = 'seo-' + page.replace('.html','') + '-desc';
     if (metaDesc && d[seoDescKey]) metaDesc.setAttribute('content', d[seoDescKey]);
-
-    // ── 404 PAGE ──
-    if (page === '404.html') {
-      setText('h1', d['p404-heading']);
-      var p404p = document.querySelector('.not-found__body, main p');
-      if (p404p && d['p404-body']) p404p.textContent = d['p404-body'];
-      var p404btns = document.querySelectorAll('main a.btn, .not-found a');
-      if (p404btns[0] && d['p404-btn1']) p404btns[0].textContent = d['p404-btn1'];
-      if (p404btns[1] && d['p404-btn2']) p404btns[1].textContent = d['p404-btn2'];
-    }
 
     // ── INDEX / HOME — marquee ──
     if (page === 'index.html' || page === '' || path === '/') {
@@ -436,34 +458,6 @@
           mqIdx++;
         }
       });
-    }
-    // Additional footer fields
-    var footerObs = new MutationObserver(function() {
-      if (d['footer-tagline']) setText('.footer__tagline', d['footer-tagline']);
-      if (d['footer-slogan'])  setText('.footer__slogan', d['footer-slogan']);
-      if (d['footer-copyright']) setText('.footer__copyright, .footer__bottom p', d['footer-copyright']);
-      var certBadges = document.querySelectorAll('.footer__cert-badge');
-      var certBadgeKeys = ['footer-cert1','footer-cert2','footer-cert3','footer-cert4'];
-      certBadges.forEach(function(b, i){ if(d[certBadgeKeys[i]]) b.textContent = d[certBadgeKeys[i]]; });
-      // Nav labels
-      var navLinks = document.querySelectorAll('.navbar__links a, .navbar__mobile-menu__links a');
-      var navKeys = ['nav-home','nav-about','nav-products','nav-applications','nav-facilities','nav-quality','nav-sustainability','nav-contact'];
-      navLinks.forEach(function(a, i){ if(navKeys[i] && d[navKeys[i]]) a.textContent = d[navKeys[i]]; });
-    });
-    if (document.getElementById('footer-root')) {
-      footerObs.observe(document.getElementById('footer-root'), { childList: true, subtree: true });
-    }
-
-    // ── ABOUT TIMELINE ──
-    if (page === 'about.html') {
-      var tlItems = document.querySelectorAll('.timeline-item, .timeline__item, .milestone');
-      for (var tli = 0; tli < tlItems.length && tli < 6; tli++) {
-        var tln = tli + 1;
-        var tly = d['tl'+tln+'-year']; var tll = d['tl'+tln+'-label']; var tld = d['tl'+tln+'-desc'];
-        if (tly) { var tlyEl = tlItems[tli].querySelector('.timeline-year, .year, time'); if (tlyEl) tlyEl.textContent = tly; }
-        if (tll) { var tllEl = tlItems[tli].querySelector('h3, h4, .label, strong'); if (tllEl) tllEl.textContent = tll; }
-        if (tld) { var tldEl = tlItems[tli].querySelector('p'); if (tldEl) tldEl.textContent = tld; }
-      }
     }
     // Apply any image URL overrides stored in the CMS
     (function applyImages() {
@@ -514,10 +508,10 @@
         // selector → cms key
         ['header .navbar__logo img, .footer__logo-link img',   'img-logo'],
         // About page photos
-        ['.about-mosaic__item:nth-child(1) img, .about-photos img:nth-child(1)', 'img-about1'],
-        ['.about-mosaic__item:nth-child(2) img, .about-photos img:nth-child(2)', 'img-about2'],
-        ['.about-mosaic__item:nth-child(3) img, .about-photos img:nth-child(3)', 'img-about3'],
-        ['.about-mosaic__item:nth-child(4) img, .about-photos img:nth-child(4)', 'img-about4'],
+        ['.about-photos__item:nth-child(1) img', 'img-about1'],
+        ['.about-photos__item:nth-child(2) img', 'img-about2'],
+        ['.about-photos__item:nth-child(3) img', 'img-about3'],
+        ['.about-photos__item:nth-child(4) img', 'img-about4'],
         // Facilities gallery
         ['.facility-gallery__item--featured img', 'img-fac-gallery1'],
         ['.facility-gallery__item:nth-child(2) img', 'img-fac-gallery2'],

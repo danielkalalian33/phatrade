@@ -371,4 +371,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Activate the initial tab (renders the grid)
   activateTab(initialTab, allTabs, gridEl);
+
+  // Re-render once the saved product edits arrive from the database
+  if (window.PHATRADE_FB) {
+    window.PHATRADE_FB.readProducts(() => {
+      const current = allTabs.find((t) => t.getAttribute('aria-selected') === 'true') ?? initialTab;
+      activateTab(current, allTabs, gridEl);
+    });
+  }
 });

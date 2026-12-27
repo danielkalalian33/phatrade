@@ -17,7 +17,9 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { validateForm } from '../assets/js/contact.js';
+import { load } from './load.js';
+
+const { validateForm } = load('assets/js/contact.js', ['validateForm']);
 
 // ---------------------------------------------------------------------------
 // Helpers

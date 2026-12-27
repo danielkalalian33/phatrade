@@ -6,7 +6,9 @@
 
 import { describe, it, expect } from 'vitest';
 import * as fc from 'fast-check';
-import { buildMailtoUri } from '../assets/js/utils.js';
+import { load } from './load.js';
+
+const { buildMailtoUri } = load('assets/js/utils.js', ['buildMailtoUri']);
 
 // ---------------------------------------------------------------------------
 // Property 2 – buildMailtoUri contains all form field values

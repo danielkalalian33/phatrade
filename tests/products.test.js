@@ -6,8 +6,10 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { filterProducts } from '../assets/js/products.js';
-import { products, CATEGORIES } from '../assets/data/products.js';
+import { load } from './load.js';
+
+const { filterProducts } = load('assets/js/products.js', ['filterProducts']);
+const { products, CATEGORIES } = load('assets/data/products.js', ['products', 'CATEGORIES']);
 
 describe('filterProducts', () => {
   // ── All-category mode ────────────────────────────────────────────────────

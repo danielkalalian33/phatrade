@@ -1,0 +1,10 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "cms": {
+      ".read": true,
+      ".write": "auth != null && (auth.uid === 'd3exg0be2TXgIyetYJ7r53JXkBB2' || auth.uid === 'WnESQfpjyNg5nlEuvL5AEYGwxih1')"
+    }
+  }
+}

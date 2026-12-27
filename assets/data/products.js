@@ -33,7 +33,7 @@ const products = [
     packSizes: ['1 kg', '5 kg', '25 kg', '200 kg drum'],
     description: 'Anise essential oil is steam-distilled from the seeds of Pimpinella anisum L., a flowering plant cultivated in Egypt. It has a characteristic strongly refractive aroma dominated by trans-anethole (85–95%). Widely used in flavour applications, pharmaceuticals, and as a fragrance ingredient in cosmetics.',
     applications: ['Flavours & Food', 'Pharmaceuticals', 'Cosmetics', 'Aromatherapy'],
-    image: 'assets/images/products/anise-eo.jpg',
+    image: 'assets/images/products/anise-eo.webp',
   },
   {
     id: 'basil-eo', name: 'Basil Oil Linalool', category: CATEGORIES.ESSENTIAL_OILS, enquirable: true,
@@ -63,7 +63,7 @@ const products = [
     packSizes: ['1 kg', '5 kg', '25 kg', '200 kg drum'],
     description: 'Egyptian Basil essential oil (Linalool type) is produced by steam distillation of the above-ground parts of Ocimum basilicum L. Our Egyptian crop benefits from the warm climate and fertile soils, producing an oil rich in linalool (45–52%) with low methyl chavicol content, prized in fine fragrance and flavour industries.',
     applications: ['Fine Fragrance', 'Flavours & Food', 'Aromatherapy', 'Cosmetics'],
-    image: 'assets/images/products/basil-eo.jpg',
+    image: 'assets/images/products/basil-eo.webp',
   },
   {
     id: 'bitter-orange-distilled', name: 'Bitter Orange Oil Distilled', category: CATEGORIES.ESSENTIAL_OILS, enquirable: true,
@@ -89,7 +89,7 @@ const products = [
     packSizes: ['1 kg', '5 kg', '25 kg', '200 kg drum'],
     description: 'Distilled from the peel of Citrus aurantium L. grown on PHATRADE\'s own orchards, Bitter Orange Distilled oil offers a rich, warm citrus profile.',
     applications: ['Fine Fragrance', 'Cosmetics', 'Flavours & Food', 'Personal Care'],
-    image: 'assets/images/products/bitter-orange-distilled.jpg',
+    image: 'assets/images/products/bitter-orange-distilled.webp',
   },
   {
     id: 'chamomile-blue', name: 'Chamomile Blue Oil', category: CATEGORIES.ESSENTIAL_OILS, enquirable: true,
@@ -121,7 +121,7 @@ const products = [
     packSizes: ['1 kg', '5 kg', '25 kg', '200 kg drum'],
     description: 'Chamomile Blue (German Chamomile) oil is prized for its exceptional deep blue colour, derived from the chamazulene formed during distillation. The oil is dominated by Bisabolol Oxide A (30–55%), with trans-farnesene and α-bisabolol contributing to its renowned anti-inflammatory properties. Extensively used in premium skincare formulations, fine fragrance, and aromatherapy.',
     applications: ['Cosmetics & Skincare', 'Fine Fragrance', 'Aromatherapy', 'Pharmaceuticals'],
-    image: 'assets/images/products/chamomile-blue.jpg',
+    image: 'assets/images/products/chamomile-blue.webp',
   },
   {
     id: 'coriander-eo', name: 'Coriander Herb Oil', category: CATEGORIES.ESSENTIAL_OILS, enquirable: true,
@@ -152,7 +152,7 @@ const products = [
     packSizes: ['1 kg', '5 kg', '25 kg', '200 kg drum'],
     description: 'Coriander Herb essential oil is steam-distilled from fresh coriander herb (Coriandrum sativum L.) cultivated in Egypt. Unlike coriander seed oil, the herb oil is dominated by aliphatic aldehydes — dodecyl and decyl aldehyde — giving it a pungent, spicy, very lasting character. It is used in flavour applications, fragrance creation, and pharmaceuticals.',
     applications: ['Flavours & Food', 'Fine Fragrance', 'Pharmaceuticals', 'Cosmetics'],
-    image: 'assets/images/products/coriander-eo.jpg',
+    image: 'assets/images/products/coriander-eo.webp',
   },
   {
     id: 'cumin-seed', name: 'Cumin Seed Oil', category: CATEGORIES.ESSENTIAL_OILS, enquirable: true,
@@ -263,7 +263,7 @@ const products = [
     packSizes: ['1 kg', '5 kg', '25 kg', '200 kg drum'],
     description: 'Marjoram essential oil is distilled from the flowering tops and leaves of Origanum majorana. The Egyptian variety produces an oil with a characteristically warm, slightly spicy-herbaceous profile rich in terpinen-4-ol. Used in fragrance, flavours, and extensively in aromatherapy for its relaxing properties.',
     applications: ['Aromatherapy', 'Flavours & Food', 'Cosmetics', 'Fine Fragrance'],
-    image: 'assets/images/products/marjoram-eo.jpg',
+    image: 'assets/images/products/marjoram-eo.webp',
   },
   {
     id: 'neroli-eo', name: 'Neroli Oil', category: CATEGORIES.ESSENTIAL_OILS, enquirable: true,
@@ -292,7 +292,7 @@ const products = [
     packSizes: ['1 kg', '5 kg', '25 kg', '200 kg drum'],
     description: 'Neroli oil is steam-distilled from the fresh blossoms of Citrus aurantium harvested from PHATRADE\'s own orchards. One of the most prized essential oils in fine fragrance, Neroli offers an exquisitely delicate floral-citrus character. A key ingredient in classical European perfumery and luxury cosmetics.',
     applications: ['Fine Fragrance', 'Luxury Cosmetics', 'Aromatherapy', 'Personal Care'],
-    image: 'assets/images/products/neroli-eo.jpg',
+    image: 'assets/images/products/neroli-eo.webp',
   },
   {
     id: 'onion-eo', name: 'Onion Oil', category: CATEGORIES.ESSENTIAL_OILS, enquirable: true,
@@ -318,7 +318,7 @@ const products = [
     packSizes: ['1 kg', '5 kg', '25 kg', '200 kg drum'],
     description: 'Onion essential oil is distilled from fresh Allium cepa. Egypt is one of the world\'s largest onion producers, giving PHATRADE access to consistent, high-quality raw material. The oil is used primarily in the flavour industry to deliver authentic onion notes in savoury applications.',
     applications: ['Flavours & Food', 'Industrial', 'Pharmaceuticals'],
-    image: 'assets/images/products/onion-eo.jpg',
+    image: 'assets/images/products/onion-eo.webp',
   },
   {
     id: 'parsley-leaf', name: 'Parsley Herb Oil', category: CATEGORIES.ESSENTIAL_OILS, enquirable: true,
@@ -350,7 +350,7 @@ const products = [
     packSizes: ['1 kg', '5 kg', '25 kg', '200 kg drum'],
     description: 'Parsley Herb essential oil is steam-distilled from the above-ground parts of Petroselinum crispum L. cultivated in Egypt. The oil is dominated by 1,3,8-mentha triene alongside alpha and beta pinene, with myristicin and apiole as secondary components. It is valued in flavour applications for its authentic parsley character, in fragrance for its distinctive green-herbal note, and in pharmaceuticals.',
     applications: ['Flavours & Food', 'Fine Fragrance', 'Pharmaceuticals'],
-    image: 'assets/images/products/parsley-leaf.jpg',
+    image: 'assets/images/products/parsley-leaf.webp',
   },
   {
     id: 'parsley-seed', name: 'Parsley Seed Oil', category: CATEGORIES.ESSENTIAL_OILS, enquirable: true,
@@ -377,7 +377,7 @@ const products = [
     packSizes: ['1 kg', '5 kg', '25 kg', '200 kg drum'],
     description: 'Parsley Seed oil is distilled from the dried seeds of Petroselinum crispum. Richer and spicier than the leaf oil, Parsley Seed is valued in Oriental and fougère fragrance accords and in pharmaceutical formulations. Its high apiol content requires careful handling in cosmetic applications.',
     applications: ['Fine Fragrance', 'Pharmaceuticals', 'Flavours & Food'],
-    image: 'assets/images/products/parsley-seed.jpg',
+    image: 'assets/images/products/parsley-seed.webp',
   },
   {
     id: 'petitgrain-citronnier', name: 'Petitgrain Citronnier Oil', category: CATEGORIES.ESSENTIAL_OILS, enquirable: true,
@@ -404,7 +404,7 @@ const products = [
     packSizes: ['1 kg', '5 kg', '25 kg', '200 kg drum'],
     description: 'Petitgrain Citronnier is steam-distilled from the leaves of Citrus lemon L. grown in Egypt. The oil is characterised by a high limonene content (40–58%), giving it a fresh, pleasant floral-citrus character quite distinct from petitgrain lemon. It is used in eau de cologne formulations, fresh fragrance compositions, cosmetics, and personal care products.',
     applications: ['Fine Fragrance', 'Cosmetics', 'Personal Care', 'Aromatherapy'],
-    image: 'assets/images/products/petitgrain-citronnier.jpg',
+    image: 'assets/images/products/petitgrain-citronnier.webp',
   },
   {
     id: 'petitgrain-mandarin', name: 'Petitgrain Mandarin Oil', category: CATEGORIES.ESSENTIAL_OILS, enquirable: true,
@@ -432,7 +432,7 @@ const products = [
     packSizes: ['1 kg', '5 kg', '25 kg', '200 kg drum'],
     description: 'Petitgrain Mandarin is produced by steam distillation of the leaves of Citrus reticulata blanco grown in Egypt. The oil is characterised by a high dimethyl anthranilate content (≥45%), giving it its distinctive sweet, pleasant floral character. Its sweeter, more rounded citrus-floral profile makes it a sought-after ingredient in contemporary fine fragrance, especially in citrus-floral and fresh oriental accords.',
     applications: ['Fine Fragrance', 'Personal Care', 'Cosmetics', 'Aromatherapy'],
-    image: 'assets/images/products/petitgrain-mandarin.jpg',
+    image: 'assets/images/products/petitgrain-mandarin.webp',
   },
 
   // ── CONCRETES ─────────────────────────────────────────────────────────────
@@ -458,7 +458,7 @@ const products = [
     packSizes: ['1 kg', '5 kg', '25 kg', '200 kg drum'],
     description: 'Basil Oil Methyl Chavicol is steam-distilled from the Methyl Chavicol (Estragole) chemotype of Ocimum basilicum L. cultivated in Egypt. Distinct from the Linalool type, this variety is dominated by Methyl Chavicol giving it a fresh, sweet, anise-like character widely used in fine fragrance and flavour formulations.',
     applications: ['Fine Fragrance', 'Flavours & Food', 'Cosmetics'],
-    image: 'assets/images/products/basil-eo.jpg',
+    image: 'assets/images/products/basil-eo.webp',
   },
   {
     id: 'bitter-orange-cold', name: 'Bitter Orange Oil Cold-pressed', category: CATEGORIES.ESSENTIAL_OILS, enquirable: true,
@@ -481,7 +481,7 @@ const products = [
     packSizes: ['1 kg', '5 kg', '25 kg', '200 kg drum'],
     description: 'Bitter Orange Oil Cold-pressed is obtained by mechanical cold pressing of the peel of Citrus aurantium L. from our own orchards. Rich in limonene (≥88%), it delivers a bright, fresh citrus-orange character and is used in fragrance, flavour, and cosmetic applications. Note: contains natural photosensitising coumarins — consult usage guidelines for leave-on cosmetics.',
     applications: ['Fine Fragrance', 'Flavours & Food', 'Cosmetics', 'Personal Care'],
-    image: 'assets/images/products/bitter-orange-distilled.jpg',
+    image: 'assets/images/products/bitter-orange-distilled.webp',
   },
   {
     id: 'petitgrain-bigarade', name: 'Petitgrain Bigarade Oil', category: CATEGORIES.ESSENTIAL_OILS, enquirable: true,
@@ -505,7 +505,7 @@ const products = [
     packSizes: ['1 kg', '5 kg', '25 kg', '200 kg drum'],
     description: 'Petitgrain Bigarade Oil is steam-distilled from the leaves and twigs of Citrus aurantium L. (bitter orange) from PHATRADE\'s own orchards. The classic petitgrain of European perfumery, it is dominated by linalyl acetate and linalool, giving it the signature fresh, woody-floral character essential to eau de cologne and fougère compositions.',
     applications: ['Fine Fragrance', 'Cosmetics', 'Personal Care', 'Aromatherapy'],
-    image: 'assets/images/products/petitgrain-citronnier.jpg',
+    image: 'assets/images/products/petitgrain-citronnier.webp',
   },
 
   // ── CONCRETES ─────────────────────────────────────────────────────────────
@@ -535,7 +535,7 @@ const products = [
     packSizes: ['1 kg', '5 kg', '25 kg', '200 kg drum'],
     description: 'Basil Grand Vert Concrete is produced by solvent extraction of fresh Ocimum basilicum (Grand Vert variety) harvested from our Sadat City farm. The concrete captures the full aromatic complexity of the fresh herb — far richer than the essential oil — and is used in high-end fragrance creation and as a base for absolute production.',
     applications: ['Fine Fragrance', 'Luxury Cosmetics', 'Absolute Production'],
-    image: 'assets/images/products/basil-grand-vert.jpg',
+    image: 'assets/images/products/basil-grand-vert.webp',
   },
   {
     id: 'bitter-orange-flower-con', name: 'Bitter Orange Flower', category: CATEGORIES.CONCRETES, enquirable: true,
@@ -566,7 +566,7 @@ const products = [
     packSizes: ['1 kg', '5 kg', '25 kg', '200 kg drum'],
     description: 'Bitter Orange Flower Concrete is obtained by solvent extraction of freshly harvested Citrus aurantium blossoms from our orchards. The concrete offers a far richer, more complex floral profile than Neroli distillate, retaining the waxy, honeyed facets of the fresh flower. A premium ingredient in luxury perfumery.',
     applications: ['Fine Fragrance', 'Luxury Perfumery', 'Absolute Production'],
-    image: 'assets/images/products/bitter-orange-flower-con.jpg',
+    image: 'assets/images/products/bitter-orange-flower-con.webp',
   },
   {
     id: 'calendula-con', name: 'Calendula', category: CATEGORIES.CONCRETES, enquirable: true,
@@ -593,7 +593,7 @@ const products = [
     packSizes: ['1 kg', '5 kg', '25 kg', '200 kg drum'],
     description: 'Calendula Concrete is extracted from the flowers of Calendula officinalis. The material is highly valued in cosmetics for its skin-soothing properties and is used as a natural colorant and fragrance ingredient in luxury skin-care formulations and natural perfumery.',
     applications: ['Cosmetics & Skincare', 'Natural Perfumery', 'Pharmaceuticals'],
-    image: 'assets/images/products/calendula-con.jpg',
+    image: 'assets/images/products/calendula-con.webp',
   },
   {
     id: 'cassie-con', name: 'Cassie', category: CATEGORIES.CONCRETES, enquirable: true,
@@ -650,7 +650,7 @@ const products = [
     packSizes: ['1 kg', '5 kg', '25 kg', '200 kg drum'],
     description: 'Geranium Concrete is produced by hexane extraction of the above-ground green parts of Pelargonium graveolens L. from our Sadat City farm. It offers a richer, more complex profile than the essential oil, retaining green and waxy facets lost during distillation, with an absolute content of not less than 65%. Ideal for fine fragrance formulations requiring body and depth, and as a base for absolute production.',
     applications: ['Fine Fragrance', 'Luxury Cosmetics', 'Absolute Production'],
-    image: 'assets/images/products/geranium-con.jpg',
+    image: 'assets/images/products/geranium-con.webp',
   },
   {
     id: 'jasmine-con', name: 'Jasmine', category: CATEGORIES.CONCRETES, enquirable: true,
@@ -682,7 +682,7 @@ const products = [
     packSizes: ['1 kg', '5 kg', '25 kg', '200 kg drum'],
     description: 'Jasmine Concrete is one of the most coveted raw materials in perfumery, extracted from freshly picked Jasminum flowers. The concrete retains the full complexity of the flower including indolic and waxy facets. Egypt\'s climate produces jasmine of exceptional quality, and PHATRADE\'s concrete is sought by leading fragrance houses worldwide.',
     applications: ['Fine Fragrance', 'Luxury Perfumery', 'Absolute Production'],
-    image: 'assets/images/products/jasmine-con.jpg',
+    image: 'assets/images/products/jasmine-con.webp',
   },
   {
     id: 'marigold-con', name: 'Marigold', category: CATEGORIES.CONCRETES, enquirable: true,
@@ -725,7 +725,7 @@ const products = [
     packSizes: ['1 kg', '5 kg', '25 kg', '200 kg drum'],
     description: 'Spinach Concrete is produced by hexane extraction of the leaves of Spinacia oleracea L. cultivated in Egypt. With an absolute content of not less than 40% and a melting point of 52–56°C, it provides one of the most natural, powerful green notes available to perfumers, used in chypre, fougère, and contemporary fresh fragrance compositions.',
     applications: ['Fine Fragrance', 'Green Fragrance Accords', 'Natural Perfumery'],
-    image: 'assets/images/products/spinach-con.jpg',
+    image: 'assets/images/products/spinach-con.webp',
   },
   {
     id: 'violet-con', name: 'Violet', category: CATEGORIES.CONCRETES, enquirable: true,
@@ -755,7 +755,7 @@ const products = [
     packSizes: ['1 kg', '5 kg', '25 kg', '200 kg drum'],
     description: 'Violet Leaves Concrete is produced by hexane extraction of the leaves of Viola odorata L. (Violaceae) cultivated on our farm. With an absolute content of not less than 75% and a melting point of 52–56°C, it captures the characteristic ionone-rich, floral-green facets of fresh violet. Extensively used in luxury fine fragrance and as a precursor for Violet Absolute.',
     applications: ['Fine Fragrance', 'Luxury Perfumery', 'Absolute Production'],
-    image: 'assets/images/products/violet-con.jpg',
+    image: 'assets/images/products/violet-con.webp',
   },
 
   // ── ABSOLUTES ─────────────────────────────────────────────────────────────
@@ -807,7 +807,7 @@ const products = [
     packSizes: ['1 kg', '5 kg', '25 kg', '200 kg drum'],
     description: 'Chamomile Concrete is produced by hexane extraction of Matricaria chamomilla L. flowers cultivated in Egypt. It captures a richer, more complex aromatic profile than the essential oil, including waxy and non-volatile facets lost during distillation. Used in fine fragrance and as a base for absolute production.',
     applications: ['Fine Fragrance', 'Natural Perfumery', 'Absolute Production', 'Cosmetics & Skincare'],
-    image: 'assets/images/products/chamomile-blue.jpg',
+    image: 'assets/images/products/chamomile-blue.webp',
   },
 
   // ── ABSOLUTES ─────────────────────────────────────────────────────────────
@@ -845,7 +845,7 @@ const products = [
     packSizes: ['1 kg', '5 kg', '25 kg', '200 kg drum'],
     description: 'Jasmine Absolute is produced by alcohol extraction of Jasmine Concrete, removing the wax to yield a highly concentrated, completely soluble material. One of the most iconic ingredients in fine fragrance, Egyptian Jasmine Absolute is prized for its exceptional depth, warmth, and complexity. A cornerstone of classic Oriental, floral and chypre fragrances.',
     applications: ['Fine Fragrance', 'Luxury Perfumery', 'High-End Cosmetics'],
-    image: 'assets/images/products/jasmine-abs.jpg',
+    image: 'assets/images/products/jasmine-abs.webp',
   },
   {
     id: 'violet-abs', name: 'Violet Leaves Absolute', category: CATEGORIES.ABSOLUTES, enquirable: true,
@@ -879,7 +879,7 @@ const products = [
     packSizes: ['1 kg', '5 kg', '25 kg', '200 kg drum'],
     description: 'Violet Leaves Absolute is obtained by alcohol extraction of Violet Concrete, itself produced by Hexane extraction of Viola odorata L. leaves. It captures the characteristic ionone-rich green-leaf facets of fresh violet, making it one of the most multifaceted naturals in perfumery. Used in luxury fine fragrance and niche perfumery.',
     applications: ['Fine Fragrance', 'Niche Perfumery', 'High-End Cosmetics'],
-    image: 'assets/images/products/violet-abs.jpg',
+    image: 'assets/images/products/violet-abs.webp',
   },
   {
     id: 'marigold-abs', name: 'Marigold Absolute', category: CATEGORIES.ABSOLUTES, enquirable: true,
@@ -930,7 +930,7 @@ const products = [
     packSizes: ['1 kg', '5 kg', '25 kg', '200 kg drum'],
     description: 'Basil Absolute is produced by alcohol extraction of Basil Concrete derived from Ocimum basilicum L. grown in Egypt. It captures the full herbal-spicy complexity of fresh basil with deep green and anise-like facets, making it a valued ingredient in chypre, fougère, and Oriental fragrance compositions.',
     applications: ['Fine Fragrance', 'Natural Perfumery', 'High-End Cosmetics'],
-    image: 'assets/images/products/basil-eo.jpg',
+    image: 'assets/images/products/basil-eo.webp',
   },
   {
     id: 'geranium-abs', name: 'Geranium Absolute', category: CATEGORIES.ABSOLUTES, enquirable: true,
@@ -1006,7 +1006,7 @@ const products = [
     packSizes: ['1 kg', '5 kg', '25 kg', '200 kg drum'],
     description: 'Bitter Orange Absolute is produced by alcohol extraction of Bitter Orange Flower Concrete from PHATRADE\'s own Citrus aurantium orchards. Richer and more complex than Neroli distillate, it retains the honeyed, waxy, and indolic facets of the fresh flower and is highly valued in luxury floral and Oriental fine fragrances.',
     applications: ['Fine Fragrance', 'Luxury Perfumery', 'High-End Cosmetics'],
-    image: 'assets/images/products/neroli-eo.jpg',
+    image: 'assets/images/products/neroli-eo.webp',
   },
   {
     id: 'carnation-abs', name: 'Carnation Absolute', category: CATEGORIES.ABSOLUTES, enquirable: true,
@@ -1067,7 +1067,7 @@ const products = [
     packSizes: ['1 kg', '5 kg', '25 kg', '200 kg drum'],
     description: 'Trans-Anethole is a naturally derived aromatic isolate obtained by fractional distillation of Egyptian Anise essential oil. With a purity of not less than 99%, it is the principal flavouring compound in anise and is extensively used in flavour formulations, pharmaceuticals, and as a fragrance ingredient.',
     applications: ['Flavours & Food', 'Pharmaceuticals', 'Fine Fragrance'],
-    image: 'assets/images/products/anise-eo.jpg',
+    image: 'assets/images/products/anise-eo.webp',
   },
   {
     id: 'linalool-nat', name: 'Linalool (Natural)', category: CATEGORIES.AROMA_CHEMICALS, enquirable: true,
@@ -1092,7 +1092,7 @@ const products = [
     packSizes: ['1 kg', '5 kg', '25 kg', '200 kg drum'],
     description: 'Natural Linalool is isolated by fractional distillation from PHATRADE\'s own Egyptian geranium and basil essential oils. It is one of the most widely used aroma chemicals in fine fragrance, cosmetics, and personal care products, valued for its fresh floral character and gentle fixative properties.',
     applications: ['Fine Fragrance', 'Cosmetics & Skincare', 'Personal Care', 'Aromatherapy'],
-    image: 'assets/images/products/basil-eo.jpg',
+    image: 'assets/images/products/basil-eo.webp',
   },
   {
     id: 'geraniol-nat', name: 'Geraniol (Natural)', category: CATEGORIES.AROMA_CHEMICALS, enquirable: true,
@@ -1141,7 +1141,7 @@ const products = [
     packSizes: ['1 kg', '5 kg', '25 kg', '200 kg drum'],
     description: 'Natural Dimethyl Anthranilate is isolated by fractional distillation from PHATRADE\'s Egyptian Petitgrain Mandarin essential oil. It delivers a sweet, floral, grape-like character that is the signature note of mandarin blossom and is extensively used in fruity-floral fine fragrance, citrus colognes, and flavour formulations.',
     applications: ['Fine Fragrance', 'Flavours & Food', 'Cosmetics & Skincare'],
-    image: 'assets/images/products/petitgrain-mandarin.jpg',
+    image: 'assets/images/products/petitgrain-mandarin.webp',
   },
   {
     id: 'rhodinol-nat', name: 'Natural Rhodinol', category: CATEGORIES.AROMA_CHEMICALS, enquirable: true,

@@ -13,8 +13,10 @@
 
 import { describe, it } from 'vitest';
 import * as fc from 'fast-check';
-import { filterProducts } from '../assets/js/products.js';
-import { products, CATEGORIES } from '../assets/data/products.js';
+import { load } from './load.js';
+
+const { filterProducts } = load('assets/js/products.js', ['filterProducts']);
+const { products, CATEGORIES } = load('assets/data/products.js', ['products', 'CATEGORIES']);
 
 describe('Property 1 – Product category filter: completeness and exclusivity', () => {
   it('every result has the requested category (exclusivity)', () => {
