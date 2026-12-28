@@ -642,7 +642,12 @@
             <div class="admin-field admin-field--full"><label>Product Name</label><input type="text" id="pe-name"/></div>
             <div class="admin-field admin-field--full"><label>Tagline</label><input type="text" id="pe-tagline"/></div>
             <div class="admin-field admin-field--full"><label>Description</label><textarea id="pe-description" rows="4"></textarea></div>
-            <div class="admin-field admin-field--full"><label>Image URL (leave blank to keep current)</label><input type="url" id="pe-image" placeholder="https://…"/></div>
+            <div class="admin-field admin-field--full"><label>Product Photo</label>
+              <input type="file" id="pe-file" accept="image/*"/>
+              <img id="pe-preview" alt="Product photo preview" style="display:none;max-width:220px;margin-top:8px;border-radius:8px"/>
+              <p class="admin-hint" id="pe-file-hint">Choose a photo, then press "Save This Product". It is resized automatically.</p>
+            </div>
+            <div class="admin-field admin-field--full"><label>…or Image URL (leave blank to keep current)</label><input type="text" id="pe-image" placeholder="https://…"/></div>
             <div class="admin-field"><label>Extraction Method</label><input type="text" id="pe-extraction"/></div>
             <div class="admin-field"><label>Colour</label><input type="text" id="pe-color"/></div>
             <div class="admin-field admin-field--full"><label>Aroma Profile</label><input type="text" id="pe-aroma"/></div>
@@ -1824,6 +1829,41 @@
         if (en) en.value = co.compound || '';
         if (er) er.value = co.range || '';
       }
+    });
+
+    var peFile = el('pe-file'), pePrev = el('pe-preview'), peImg = el('pe-image'), peHint = el('pe-file-hint');
+    var peDefaultHint = peHint.textContent;
+    function showPreview() {
+      var v = peImg.value.trim();
+      pePrev.style.display = v ? 'block' : 'none';
+      if (v) pePrev.src = v; else pePrev.removeAttribute('src');
+    }
+    sel.addEventListener('change', function(){ setTimeout(function(){ peFile.value = ''; peHint.textContent = peDefaultHint; showPreview(); }, 0); });
+    peImg.addEventListener('input', showPreview);
+    peFile.addEventListener('change', function(){
+      var file = peFile.files && peFile.files[0]; if (!file) return;
+      var id = sel.value, url = URL.createObjectURL(file), img = new Image();
+      img.onload = function(){
+        URL.revokeObjectURL(url);
+        if (sel.value !== id) return;
+        // Small on purpose: photos are stored inside the database with the product.
+        var side = 800, q = 0.82, data;
+        do {
+          var k = Math.min(1, side / Math.max(img.width, img.height));
+          var c = document.createElement('canvas');
+          c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+          var x = c.getContext('2d');
+          x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+          x.drawImage(img, 0, 0, c.width, c.height);
+          data = c.toDataURL('image/webp', q);
+          if (data.indexOf('data:image/webp') !== 0) data = c.toDataURL('image/jpeg', q);
+          if (q > 0.55) q -= 0.1; else side = Math.round(side * 0.85);
+        } while (data.length > 80000 && side > 200);
+        peImg.value = data; showPreview();
+        peHint.textContent = 'Photo ready. Now press "Save This Product".';
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); peHint.textContent = 'Could not read this file. Please choose a JPG or PNG photo.'; };
+      img.src = url;
     });
 
     var peSave = el('pe-save-btn');
