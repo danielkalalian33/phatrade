@@ -1514,16 +1514,23 @@
 
   var PAGE_TEXT_TITLES = { common:'Header & Footer', index:'Home', about:'About', 'who-we-are':'Who We Are', facilities:'Facilities', quality:'Quality', products:'Products', 'product-detail':'Product Page', contact:'Contact', applications:'Applications', sustainability:'Sustainability', '404':'404 Page' };
 
+  // Which tab holds the remaining text of each page
+  var PAGE_TEXT_TABS = { common:'Settings', index:'Home', about:'About', 'who-we-are':'About', facilities:'Facilities', quality:'Quality', products:'Products', 'product-detail':'Products', contact:'Contact', applications:'Applications', sustainability:'Sustainability', '404':'Settings' };
+
   function buildPageText(d) {
-    var box = el('page-text-fields');
-    if (!box) return;
-    box.textContent = '';
+    Object.keys(PAGE_TEXT_TABS).forEach(function(page) {
+      var holder = el('tabtext-' + PAGE_TEXT_TABS[page]);
+      if (holder) holder.textContent = '';
+    });
     // JS lists the numeric '404' key first, so move it to the end
     Object.keys(window.PHATRADE_TEXT_LIST || {}).sort(function(a, b) { return (a === '404') - (b === '404'); }).forEach(function(page) {
+      var box = el('tabtext-' + PAGE_TEXT_TABS[page]);
+      if (!box) return;
       var group = document.createElement('details');
+      group.className = 'admin-card';
       var title = document.createElement('summary');
-      title.textContent = (PAGE_TEXT_TITLES[page] || page) + ' (' + window.PHATRADE_TEXT_LIST[page].length + ')';
-      title.style.cssText = 'cursor:pointer;font-weight:600;padding:10px 0';
+      title.textContent = 'Other text — ' + (PAGE_TEXT_TITLES[page] || page);
+      title.style.cssText = 'cursor:pointer;font-weight:600;padding:4px 0';
       group.appendChild(title);
       window.PHATRADE_TEXT_LIST[page].forEach(function(item) {
         var area = document.createElement('textarea');
@@ -1681,7 +1688,7 @@
     var rb = el('reset-btn');
     if (rb) {
       rb.addEventListener('click', function() {
-        if (!confirm('Reset this section to defaults?')) return;
+        if (!confirm('Reset EVERY box in the "' + el('section-title').textContent + '" tab to its default?')) return;
         var d = loadData();
         var active = document.querySelector('.admin-section:not([style*="none"])');
         if (active) {
@@ -1921,5 +1928,6 @@
 
 })();
 </script>
+<script src="assets/js/admin-layout.js"></script>
 </body>
 </html>
