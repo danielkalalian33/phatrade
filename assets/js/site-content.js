@@ -30,6 +30,8 @@
 
   var path = location.pathname;
   var page = path.split('/').pop() || 'index.html';
+  // The live host serves pages without ".html" (/about), so put it back
+  if (page.indexOf('.') === -1) page += '.html';
 
   // ── Apply CMS data function ──────────────────────────────────────
   function applyCMS(d) {
@@ -170,8 +172,19 @@
     }).observe(footer, { childList: true });
   }
 
-  function applyAllContent(d) {
-    applyExtra(d);
+  // Drop saved values that were never visible on the site (see site-defaults.js)
+  function visible(d) {
+    var out = {};
+    Object.keys(d).forEach(function(k) {
+      var unused = d['content-version'] ? [(window.PHATRADE_SITE_TEXT || {})[k]] : (window.PHATRADE_IGNORE || {})[k] || [];
+      if (unused.indexOf(d[k]) === -1) out[k] = typeof d[k] === 'string' ? d[k].replace(/&amp;/g, '&') : d[k];
+    });
+    return out;
+  }
+
+  function applyAllContent(saved) {
+    applyExtra(saved);
+    var d = visible(saved);
 
     // ── INDEX / HOME ──
     if (page === 'index.html' || page === '' || path === '/') {
@@ -260,8 +273,6 @@
 
     // ── ABOUT PAGE ──
     if (page === 'about.html') {
-      setText('#company-story-heading', d['about-heading'] ? 'About PHATRADE' : null);
-      setText('.story-banner__subtitle', d['about-body']);
       setText('.story-banner__slogan-main', d['company-slogan']);
 
       // Story chapters
