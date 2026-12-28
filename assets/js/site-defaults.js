@@ -46,10 +46,10 @@ window.PHATRADE_SITE_TEXT = {
   "trace3-title": "QC Laboratory",
   "trace4-desc": "Approved batches are labelled, packed, and documented at our Obour City hub. Shipping documents reference the original batch ID, providing end-to-end traceability for every export.",
   "trace4-title": "Shipment",
-  "val1-text": "Every product is GC-verified against international reference standards. Zero synthetic additives, zero adulterants. Every batch, every time.",
-  "val2-text": "Complete batch documentation links every shipment back to its source harvest lot, farm record, extraction run, and GC analysis report.",
+  "val1-text": "Every product is GC-verified and GC-MS tested against international reference standards. Zero synthetic additives, zero adulterants. Every batch, every time.",
+  "val2-text": "Complete batch documentation links every shipment back to its source harvest lot: farm record, harvesting, extraction run, lab analysis report, packaging, transport, and shipping.",
   "val2-title": "Full Traceability",
-  "val3-text": "FSSC 22000, ISO 22000, ISO 14001, ISO 45001, FDA, and Kosher certifications ensure our products meet the requirements of the world's most regulated markets in food, fragrance, and cosmetics.",
+  "val3-text": "FSSC 22000, ISO 22000, ISO 14001, ISO 45001, Kosher, and Halal certifications, together with FDA registration, Sedex membership, and our EcoVadis rating, ensure our products meet the requirements of the world's most regulated markets in food, fragrance, and cosmetics.",
   "val4-text": "Our own farm and local sourcing reduce the supply-chain distance between field and finished ingredient, supporting Egyptian agriculture and reducing environmental impact."
 };
 window.PHATRADE_IGNORE = {
